@@ -24,6 +24,8 @@
 {% endif %}
 
 <form method="POST" class="location-form">
+    <form method="POST" class="location-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
     <div class="form-group">
         <label for="name">Valsts nosaukums *</label>

@@ -1,3 +1,4 @@
+import os
 from fastmcp import FastMCP
 from db import get_connection
 
@@ -208,6 +209,6 @@ def highest_peaks(
 if __name__ == "__main__":
     mcp.run(
         transport="http",
-        host="127.0.0.1",
-        port=8000
+        host=os.getenv("MCP_HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", "8000"))
     )

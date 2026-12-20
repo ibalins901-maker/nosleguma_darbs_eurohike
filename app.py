@@ -1,8 +1,52 @@
-from flask import Flask, render_template, request, abort, redirect, url_for
+import os
+import secrets
+from functools import wraps
+from flask import Flask, render_template, request, abort, redirect, url_for, Response
+from flask_wtf.csrf import CSRFProtect
 from db import get_connection
 from decimal import Decimal, InvalidOperation
 from psycopg.errors import UniqueViolation
+
 app = Flask(__name__)
+
+# CSRF aizsardzības konfigurācija
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
+csrf = CSRFProtect(app)
+# Aizsargā datu pievienošanu un rediģēšanu
+def admin_required(func):
+
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+
+        username = os.getenv("ADMIN_USERNAME", "admin")
+        password = os.getenv("ADMIN_PASSWORD")
+
+        if not password:
+            return "Administratora piekļuve nav konfigurēta.", 503
+
+        auth = request.authorization
+
+        if (
+            auth
+            and auth.type == "basic"
+            and secrets.compare_digest(
+                (auth.username or "").encode(),
+                username.encode()
+            )
+            and secrets.compare_digest(
+                (auth.password or "").encode(),
+                password.encode()
+            )
+        ):
+            return func(*args, **kwargs)
+
+        return Response(
+            "Nepieciešama administratora autentifikācija.",
+            401,
+            {"WWW-Authenticate": 'Basic realm="EuroHike"'}
+        )
+
+    return wrapper
 
 # Pārbauda lietotāja ievadītos datus
 def validate_location(data):
@@ -173,6 +217,7 @@ def location_values(data):
 
 # Jauna objekta pievienošana
 @app.route("/location/add", methods=["GET", "POST"])
+@admin_required
 def add_location():
     errors = []
     data = {}
@@ -227,8 +272,8 @@ def add_location():
 
 
 # Esoša objekta rediģēšana
-@app.route("/location/<int:location_id>/edit",
-           methods=["GET", "POST"])
+@app.route("/location/<int:location_id>/edit", methods=["GET", "POST"])
+@admin_required
 def edit_location(location_id):
     errors = []
 
@@ -293,6 +338,7 @@ def edit_location(location_id):
     ), 400 if errors else 200
 # Jaunas valsts pievienošana
 @app.route("/country/add", methods=["GET", "POST"])
+@admin_required
 def add_country():
     errors = []
     data = {}
