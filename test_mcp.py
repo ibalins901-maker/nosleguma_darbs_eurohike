@@ -3,7 +3,7 @@ from fastmcp import Client
 
 
 async def main():
-    async with Client("http://127.0.0.1:8000/mcp") as client:
+    async with Client("https://nosleguma-darbs-eurohike-1.onrender.com/mcp") as client:
 
         # Pārbauda pieejamos MCP rīkus
         tools = await client.list_tools()
@@ -22,10 +22,10 @@ async def main():
         print(result.data)
 
         # Otrais tests
-        print("\n2. Informācija par Matterhorn:")
+        print("\n2. Informācija par Montserrata:")
         result = await client.call_tool(
             "get_location_details",
-            {"name": "Matterhorn"}
+            {"name": "Montserrata"}
         )
         print(result.data)
 
