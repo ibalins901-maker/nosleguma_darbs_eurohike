@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, abort
 from db import get_connection
 
 app = Flask(__name__)
@@ -64,7 +64,23 @@ def index():
         location_type=location_type
     )
 
+# Objekta detalizētais skats
+@app.route("/location/<int:location_id>")
+def detail(location_id):
+    with get_connection() as conn:
+        location = conn.execute("""
+            SELECT
+                l.*,
+                c.name AS country
+            FROM locations l
+            JOIN countries c ON l.country_id = c.id
+            WHERE l.id = %s
+        """, (location_id,)).fetchone()
 
+    if location is None:
+        abort(404, description="Objekts nav atrasts.")
+
+    return render_template("detail.html", location=location)
 # Palaiž Flask izstrādes serveri
 if __name__ == "__main__":
     app.run(debug=True)

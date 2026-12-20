@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}{{ location.name }} – EuroHike{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('index') }}" class="back-link">
+    ← Atpakaļ uz katalogu
+</a>
+
+<h2>{{ location.name }}</h2>
+
+<div class="detail-grid">
+
+    <div class="detail-item">
+        <strong>Valsts</strong>
+        <p>{{ location.country }}</p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Objekta veids</strong>
+        <p>
+            {{ "Virsotne" if location.type == "peak"
+               else "Pārgājienu taka" }}
+        </p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Kalnu grēda</strong>
+        <p>{{ location.mountain_range or "Nav norādīta" }}</p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Tuvākā pilsēta</strong>
+        <p>{{ location.nearest_town or "Nav norādīta" }}</p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Augstums</strong>
+        <p>
+            {% if location.elevation_m %}
+                {{ location.elevation_m }} m
+            {% else %}
+                Nav norādīts
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Distance</strong>
+        <p>
+            {% if location.distance_km %}
+                {{ location.distance_km }} km
+            {% else %}
+                Nav norādīta
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="detail-item">
+        <strong>Sarežģītība</strong>
+        <p>
+            {% if location.difficulty == "easy" %}
+                Viegla
+            {% elif location.difficulty == "medium" %}
+                Vidēja
+            {% elif location.difficulty == "hard" %}
+                Grūta
+            {% else %}
+                Nav norādīta
+            {% endif %}
+        </p>
+    </div>
+
+</div>
+
+<h3>Apraksts</h3>
+<p>{{ location.description }}</p>
+
+<h3>Informācijas avots</h3>
+
+{% if location.source_url and
+      (location.source_url.startswith("https://") or
+       location.source_url.startswith("http://")) %}
+    <a href="{{ location.source_url }}"
+       target="_blank" rel="noopener noreferrer">
+        Atvērt informācijas avotu
+    </a>
+{% else %}
+    <p>Avots nav norādīts.</p>
+{% endif %}
+
+{% endblock %}

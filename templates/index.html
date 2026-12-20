@@ -69,7 +69,12 @@
     <tbody>
         {% for location in locations %}
         <tr>
-            <td>{{ location.name }}</td>
+            <td>
+    <a class="location-link"
+       href="{{ url_for('detail', location_id=location.id) }}">
+        {{ location.name }}
+    </a>
+</td>
             <td>{{ location.country }}</td>
             <td>
                 {% if location.type == "peak" %}

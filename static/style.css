@@ -147,3 +147,39 @@ footer {
     font-size: 14px;
     padding: 12px;
 }
+/* Objekta detalizētais skats */
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.detail-item {
+    background-color: #f4f7f5;
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid #e0e7e2;
+}
+
+.detail-item strong {
+    color: #68776e;
+    font-size: 13px;
+}
+
+.detail-item p {
+    margin: 10px 0 0;
+    font-size: 18px;
+}
+
+.location-link,
+.back-link {
+    color: #174c3c;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.location-link:hover,
+.back-link:hover {
+    text-decoration: underline;
+}
