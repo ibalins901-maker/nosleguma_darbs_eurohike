@@ -22,10 +22,10 @@ async def main():
         print(result.data)
 
         # Otrais tests
-        print("\n2. Informācija par Montserrata:")
+        print("\n2. Informācija par Sant Jeroni (Montserrat):")
         result = await client.call_tool(
             "get_location_details",
-            {"name": "Montserrata"}
+            {"name": "Sant Jeroni (Montserrat)"}
         )
         print(result.data)
 

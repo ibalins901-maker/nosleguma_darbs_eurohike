@@ -28,7 +28,9 @@ VALUES (
     2499,
     'Augstākais punkts Polijā uz Slovākijas robežas.',
     'https://stat.gov.pl/files/gfx/portalinformacyjny/pl/defaultaktualnosci/5515/1/27/1/maly_rocznik_statystyczny_polski_2025.pdf'
-);
+)
+ON CONFLICT (country_id, name, type) DO NOTHING;
+
 -- Pārējās kalnu virsotnes
 INSERT INTO locations (
     country_id,
@@ -283,3 +285,26 @@ VALUES
     NULL
 )
 ON CONFLICT (country_id, name, type) DO NOTHING;
+-- Informācijas avotu papildināšana
+
+UPDATE locations
+SET source_url = 'https://tpn.gov.pl/morskie-oko-w-pigulce'
+WHERE name = 'Morskie Oko'
+AND type = 'trail';
+
+UPDATE locations
+SET source_url = 'https://www.salzkammergut.at/en/oesterreich-tour/detail/430008709/schafberg-via-dorneralm.html'
+WHERE name = 'Schafberg'
+AND type = 'trail';
+
+UPDATE locations
+SET source_url = 'https://www.partnachklamm.de/en/index.php'
+WHERE name = 'Partnachklamm'
+AND type = 'trail';
+
+UPDATE locations
+SET source_url = 'https://www.dolomiti.it/en/itineraries/trekking/tour-of-the-three-peaks-of-lavaredo',
+    distance_km = 9.50,
+    elevation_m = 2454
+WHERE name = 'Tre Cime di Lavaredo'
+AND type = 'trail';
