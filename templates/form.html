@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} – EuroHike{% endblock %}
+
+{% block content %}
+
+<a href="{{ url_for('index') }}" class="back-link">
+    ← Atpakaļ uz katalogu
+</a>
+
+<h2>{{ title }}</h2>
+
+<p>Lauki, kas atzīmēti ar *, ir obligāti.</p>
+
+{% if errors %}
+<div class="error-box" role="alert">
+    <strong>Lūdzu, izlabo šādas kļūdas:</strong>
+    <ul>
+        {% for error in errors %}
+            <li>{{ error }}</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+<form method="POST" class="location-form">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="name">Objekta nosaukums *</label>
+            <input type="text" id="name" name="name"
+                   value="{{ data.get('name') or '' }}"
+                   maxlength="150" required>
+        </div>
+
+        <div class="form-group">
+            <label for="country_id">Valsts *</label>
+            <select id="country_id" name="country_id" required>
+                <option value="">Izvēlies valsti</option>
+
+                {% for country in countries %}
+                <option value="{{ country.id }}"
+                    {% if data.get('country_id')|string == country.id|string %}
+                        selected
+                    {% endif %}>
+                    {{ country.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="type">Objekta veids *</label>
+            <select id="type" name="type" required>
+                <option value="">Izvēlies veidu</option>
+                <option value="trail"
+                    {% if data.get('type') == 'trail' %}selected{% endif %}>
+                    Pārgājienu taka
+                </option>
+                <option value="peak"
+                    {% if data.get('type') == 'peak' %}selected{% endif %}>
+                    Kalnu virsotne
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="mountain_range">Kalnu grēda</label>
+            <input type="text" id="mountain_range"
+                   name="mountain_range" maxlength="100"
+                   value="{{ data.get('mountain_range') or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="nearest_town">Tuvākā pilsēta</label>
+            <input type="text" id="nearest_town"
+                   name="nearest_town" maxlength="100"
+                   value="{{ data.get('nearest_town') or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="elevation_m">Augstums (m)</label>
+            <input type="number" id="elevation_m"
+                   name="elevation_m" min="1" step="1"
+                   value="{{ data.get('elevation_m') or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="distance_km">Distance (km)</label>
+            <input type="number" id="distance_km"
+                   name="distance_km" min="0.01"
+                   max="9999.99" step="0.01"
+                   value="{{ data.get('distance_km') or '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="difficulty">Sarežģītība</label>
+            <select id="difficulty" name="difficulty">
+                <option value="">Nav norādīta</option>
+                <option value="easy"
+                    {% if data.get('difficulty') == 'easy' %}selected{% endif %}>
+                    Viegla
+                </option>
+                <option value="medium"
+                    {% if data.get('difficulty') == 'medium' %}selected{% endif %}>
+                    Vidēja
+                </option>
+                <option value="hard"
+                    {% if data.get('difficulty') == 'hard' %}selected{% endif %}>
+                    Grūta
+                </option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="form-group">
+        <label for="description">Apraksts *</label>
+        <textarea id="description" name="description"
+                  rows="5" required>{{ data.get('description') or '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="source_url">Informācijas avota saite</label>
+        <input type="url" id="source_url" name="source_url"
+               placeholder="https://..."
+               value="{{ data.get('source_url') or '' }}">
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="primary-button">
+            Saglabāt objektu
+        </button>
+
+        <a href="{{ url_for('index') }}" class="reset-button">
+            Atcelt
+        </a>
+    </div>
+
+</form>
+
+{% endblock %}

@@ -8,7 +8,10 @@
     ← Atpakaļ uz katalogu
 </a>
 
-<h2>{{ location.name }}</h2>
+<a href="{{ url_for('edit_location', location_id=location.id) }}"
+   class="primary-button">
+    Rediģēt objektu
+</a>
 
 <div class="detail-grid">
 

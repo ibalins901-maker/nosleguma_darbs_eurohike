@@ -33,3 +33,4 @@ lai samazinātu izstrādes sarežģītību.
 
 1 MI piedāvāja valstu tabulā iekļaut galvaspilsētu, kas nav tieši saistīta ar pārgājiena atrašanās vietu.Konstatēju, ka ceļotājam svarīgāka ir objektam tuvākā pilsēta. Izņēmu lauku capital un objektu tabulā pievienoju nearest_town.
 2 MI sākotnēji neparedzēja aizsardzību pret virsotņu dublēšanos. Pārskatot SQL kodu, konstatēts, ka atkārtota seed.sql izpilde radītu dublikātus. Pievienots UNIQUE nosacījums un ON CONFLICT DO NOTHING. 
+3  MI ģenerētā validācija ļāva pievienot kalnu virsotni bez augstuma un pārgājienu taku bez distances.

@@ -12,9 +12,11 @@
     <header>
         <h1>EuroHike</h1>
         <p>Eiropas pārgājienu taku un kalnu virsotņu katalogs</p>
-        <nav>
-            <a href="{{ url_for('index') }}">Sākumlapa</a>
-        </nav>
+       <nav>
+    <a href="{{ url_for('index') }}">Sākumlapa</a>
+    <a href="{{ url_for('add_location') }}">+ Pievienot objektu</a>
+    <a href="{{ url_for('add_country') }}">+ Pievienot valsti</a>
+</nav>
     </header>
 
     <main>
