@@ -1,0 +1,30 @@
+# MI uzvedņu žurnāls
+
+## Projekts
+
+EuroHike – Eiropas pārgājienu taku un kalnu virsotņu katalogs.
+
+## Izmantotais MI rīks
+
+ChatGPT
+
+## 1. posms – Tēmas izvēle un projekta sagatavošana
+
+Datums: 20.12.2026.
+
+### Uzvedne Nr. 1
+
+ Tu esi pasniedzējs un labi orientējis (MI, API, kodēšanā, GIT, GITHUB, VS CODE, MCP un citos izstrādei nepieciešamajos rīkos. Man ir nepieciešams sagatavot noslēguma darbu kursā " programmatūras izstrāde ar MI". Šoreiz vēlos vienkāršāko un drošu variantu, lai varu nodot un aizstāvēt 22/12. Iesaki vienkāršako tēmu, lai dati būtu pieejami publiski, vēlams par ceļošanu, vai no piedāvātājām tēmās. Pievienoju PDF ar nosacījumiem, uzdevumiem, prasībām u.c. Uzdod jautājumus ja nepieciešams.
+
+
+### Rezultāts
+
+Izvēlēta tēma EuroHike. Plānots izmantot divas
+saistītas datubāzes tabulas, trīs tīmekļa lapas
+skatus un trīs MCP rīkus.
+
+### Mans lēmums
+
+Izvēlējos vienkāršotu risinājumu bez interaktīvām
+kartēm, GPS navigācijas un ārējo API integrācijām,
+lai samazinātu izstrādes sarežģītību.
