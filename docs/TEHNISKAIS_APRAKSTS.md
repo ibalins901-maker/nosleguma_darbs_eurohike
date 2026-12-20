@@ -150,3 +150,15 @@ Testēšanas ekrānuzņēmumi atrodas mapē docs/ekranuznemumi.
 - Nav karšu, GPS navigācijas un maršrutu plānošanas.
 - MCP lasīšanas funkcijas ir publiski pieejamas bez autentifikācijas.
 - Render bezmaksas pakalpojumiem iespējama aizkavēta palaišana un resursu ierobežojumi.
+
+### Statiskā koda drošības analīze
+
+Programmatūras drošības pārbaudei izmantots Bandit rīks. Pārbaudīta 521 Python koda rinda četros failos.
+
+Sākotnējā pārbaudē konstatēta viena augsta riska problēma (B201), kas saistīta ar Flask debug režīmu. Problēma novērsta, atspējojot debug režīmu.
+
+Atkārtotajā pārbaudē Bandit nekonstatēja nevienu drošības problēmu.
+
+Pārbaudes rezultāti saglabāti failā `docs/bandit_atskaite.html`.
+
+Bandit pārbaude neaizstāj pilnvērtīgu sistēmas drošības auditu.

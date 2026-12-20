@@ -35,6 +35,7 @@ lai samazinātu izstrādes sarežģītību.
 2 MI sākotnēji neparedzēja aizsardzību pret virsotņu dublēšanos. Pārskatot SQL kodu, konstatēts, ka atkārtota seed.sql izpilde radītu dublikātus. Pievienots UNIQUE nosacījums un ON CONFLICT DO NOTHING. 
 3  MI ģenerētā validācija ļāva pievienot kalnu virsotni bez augstuma un pārgājienu taku bez distances.
 4 MI nepārbaudīja, vai atjauninātais bibliotēku saraksts ir augšupielādēts GitHub. Render publicēšanas laikā parādījās ModuleNotFoundError.
+5 	MI ģenerētajā Flask kodā bija atstāts debug=True. Bandit identificēja B201 augsta riska drošības problēmu.
 
 
 

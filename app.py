@@ -394,4 +394,4 @@ def add_country():
     ), 400 if errors else 200
 # Palaiž Flask izstrādes serveri
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
