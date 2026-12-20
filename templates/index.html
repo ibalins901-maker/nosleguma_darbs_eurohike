@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}EuroHike – Objektu katalogs{% endblock %}
+
+{% block content %}
+
+<h2>Pārgājienu takas un kalnu virsotnes</h2>
+
+<form method="GET" action="{{ url_for('index') }}"
+      class="filters">
+
+    <input type="text"
+           name="search"
+           placeholder="Meklēt pēc nosaukuma..."
+           value="{{ search }}">
+
+    <select name="country">
+        <option value="">Visas valstis</option>
+
+        {% for item in countries %}
+        <option value="{{ item.name }}"
+            {% if country == item.name %}selected{% endif %}>
+            {{ item.name }}
+        </option>
+        {% endfor %}
+    </select>
+
+    <select name="type">
+        <option value="">Visi objektu veidi</option>
+
+        <option value="trail"
+            {% if location_type == "trail" %}selected{% endif %}>
+            Pārgājienu takas
+        </option>
+
+        <option value="peak"
+            {% if location_type == "peak" %}selected{% endif %}>
+            Kalnu virsotnes
+        </option>
+    </select>
+
+    <button type="submit">Meklēt</button>
+
+    <a href="{{ url_for('index') }}" class="reset-button">
+        Notīrīt filtrus
+    </a>
+
+</form>
+
+{% if not locations %}
+    <p>Neviens atbilstošs objekts nav atrasts.</p>
+{% endif %}
+
+<p>Kopējais objektu skaits: {{ locations | length }}</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Nosaukums</th>
+            <th>Valsts</th>
+            <th>Veids</th>
+            <th>Kalnu grēda</th>
+            <th>Tuvākā pilsēta</th>
+            <th>Augstums (m)</th>
+            <th>Distance (km)</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for location in locations %}
+        <tr>
+            <td>{{ location.name }}</td>
+            <td>{{ location.country }}</td>
+            <td>
+                {% if location.type == "peak" %}
+                    Virsotne
+                {% else %}
+                    Pārgājienu taka
+                {% endif %}
+            </td>
+            <td>{{ location.mountain_range or "–" }}</td>
+            <td>{{ location.nearest_town or "–" }}</td>
+            <td>{{ location.elevation_m or "–" }}</td>
+            <td>{{ location.distance_km or "–" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

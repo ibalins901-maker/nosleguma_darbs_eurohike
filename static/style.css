@@ -1,0 +1,149 @@
+/* Vispārējais lapas noformējums */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f5;
+    color: #26332c;
+}
+
+/* Lapas galvene */
+header {
+    background-color: #174c3c;
+    color: white;
+    padding: 30px 5%;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 36px;
+}
+
+header p {
+    margin: 10px 0 20px;
+    color: #dcebe3;
+}
+
+/* Navigācija */
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* Galvenais saturs */
+main {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    color: #174c3c;
+}
+
+/* Objektu tabula */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+th {
+    background-color: #174c3c;
+    color: white;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #e0e7e2;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f4f7f5;
+}
+
+tbody tr:hover {
+    background-color: #e2eee7;
+}
+
+/* Lapas kājene */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #68776e;
+    font-size: 14px;
+}
+
+/* Pielāgošana mobilajām ierīcēm */
+@media (max-width: 768px) {
+    main {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 800px;
+    }
+
+    header h1 {
+        font-size: 28px;
+    }
+}
+/* Meklēšanas un filtrēšanas forma */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+    align-items: center;
+}
+
+.filters input,
+.filters select {
+    padding: 12px;
+    border: 1px solid #ccd8d0;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+}
+
+.filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filters button {
+    background-color: #174c3c;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.filters button:hover {
+    background-color: #236b52;
+}
+
+.reset-button {
+    color: #174c3c;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 12px;
+}
